@@ -8,7 +8,7 @@ def obj(name, content):
     objects[ident(name)] = content
     return ident(name)
 def quoted(value): return '"' + value.replace('\\', '\\\\').replace('"', '\\"') + '"'
-def array(values): return '(' + ', '.join(values) + ',)'
+def array(values): return '(' + ', '.join(values) + (',)' if values else ')')
 def file(path, kind):
     return obj('file:'+path, '{isa = PBXFileReference; lastKnownFileType = '+kind+'; path = '+quoted(path)+'; sourceTree = "<group>"; }')
 sources = sorted((ROOT/'WakeForce').glob('*.swift'))

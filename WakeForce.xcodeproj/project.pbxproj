@@ -27,7 +27,7 @@ D63CB1F9ACC0CAA539159FC9 = {isa = PBXVariantGroup; children = (BB353F4F9691237D1
 3C7FC6A06125DDCB88F464DD = {isa = PBXBuildFile; fileRef = 8BC14F6FF3700349FBCFB0B5; };
 3B7B7D0B742584D62D57273C = {isa = PBXBuildFile; fileRef = 1505F06836FBA452DCBEFEE3; };
 C68FE31429A853C4C1A48C22 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (010AC46A56C0E38AD5529DDE, 2F1F6D8D4D1937D936CAE0BA, 33A31F93E657017C46879A38, 63C17720CD59EC5526818BF8, 3C7FC6A06125DDCB88F464DD, 3B7B7D0B742584D62D57273C,); runOnlyForDeploymentPostprocessing = 0; };
-F81D568DED450163C117D49D = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (,); runOnlyForDeploymentPostprocessing = 0; };
+F81D568DED450163C117D49D = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 C6767DDEE8692D1DADA207DF = {isa = PBXBuildFile; fileRef = 53D913ABBD191C3633A4F285; };
 856232AB3450984413F8FC44 = {isa = PBXBuildFile; fileRef = D1E27404A6CF82DF5AFE0ED1; };
 43D20D8722E56AA9EF2ED188 = {isa = PBXBuildFile; fileRef = 5BB7454D39D2FCB5A3FA4ADF; };
@@ -39,11 +39,11 @@ D61CD878E32074A53509C84D = {isa = PBXBuildFile; fileRef = F2D1BF752036A896D9DA88
 6A4C75E3FDED949F5AD463ED = {isa = XCBuildConfiguration; name = Debug; buildSettings = {PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = "com.wakeforce.wakeforce"; CODE_SIGN_STYLE = "Automatic"; GENERATE_INFOPLIST_FILE = "NO"; INFOPLIST_FILE = "WakeForce/Info.plist"; ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = "dwarf"; ENABLE_TESTABILITY = "YES"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";}; };
 E043B175158F6C57224D70AD = {isa = XCBuildConfiguration; name = Release; buildSettings = {PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = "com.wakeforce.wakeforce"; CODE_SIGN_STYLE = "Automatic"; GENERATE_INFOPLIST_FILE = "NO"; INFOPLIST_FILE = "WakeForce/Info.plist"; ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon"; SWIFT_OPTIMIZATION_LEVEL = "-O"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";}; };
 8D8AAA96DEFC56A01637BBD5 = {isa = XCConfigurationList; buildConfigurations = (6A4C75E3FDED949F5AD463ED, E043B175158F6C57224D70AD,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-637A6507B00B54DA0276D3BF = {isa = PBXNativeTarget; buildConfigurationList = 8D8AAA96DEFC56A01637BBD5; buildPhases = (C68FE31429A853C4C1A48C22, F81D568DED450163C117D49D, 4F259A46865B4DDBEC9533C3,); buildRules = (); dependencies = (,); name = WakeForce; productName = WakeForce; productReference = 4B26297066CE67395DF34DA8; productType = "com.apple.product-type.application"; };
+637A6507B00B54DA0276D3BF = {isa = PBXNativeTarget; buildConfigurationList = 8D8AAA96DEFC56A01637BBD5; buildPhases = (C68FE31429A853C4C1A48C22, F81D568DED450163C117D49D, 4F259A46865B4DDBEC9533C3,); buildRules = (); dependencies = (); name = WakeForce; productName = WakeForce; productReference = 4B26297066CE67395DF34DA8; productType = "com.apple.product-type.application"; };
 B2C7552845A601582074A605 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WakeForceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 72056E6EC3B429D5DC11CA64 = {isa = PBXBuildFile; fileRef = C980068F353CCAA9BCDC672E; };
 2C199511FE3A6797D0A990A8 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (72056E6EC3B429D5DC11CA64,); runOnlyForDeploymentPostprocessing = 0; };
-7A57E8F13CE7EDD171E395E2 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (,); runOnlyForDeploymentPostprocessing = 0; };
+7A57E8F13CE7EDD171E395E2 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 E12B7FB43C4B209C6670060E = {isa = PBXContainerItemProxy; containerPortal = 244210E48437B6556980A702; proxyType = 1; remoteGlobalIDString = 637A6507B00B54DA0276D3BF; remoteInfo = WakeForce; };
 F8BD4277884DC89B1A9F43EB = {isa = PBXTargetDependency; target = 637A6507B00B54DA0276D3BF; targetProxy = E12B7FB43C4B209C6670060E; };
 B539C14DC3F7519B8DBC805D = {isa = XCBuildConfiguration; name = Debug; buildSettings = {PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = "com.wakeforce.wakeforcetests"; CODE_SIGN_STYLE = "Automatic"; GENERATE_INFOPLIST_FILE = "YES"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WakeForce.app/WakeForce"; BUNDLE_LOADER = "$(TEST_HOST)"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = "dwarf"; ENABLE_TESTABILITY = "YES"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";}; };
@@ -53,7 +53,7 @@ D7A4D12ACC3EC9783490A833 = {isa = PBXNativeTarget; buildConfigurationList = DD64
 C65F36582FB1943F734FED2D = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WakeForceUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 44637F559151FA9A70C410FA = {isa = PBXBuildFile; fileRef = 8DF9D7D0AB358DAE74658B05; };
 2B474DCC105E2D7B4BD6F8AB = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (44637F559151FA9A70C410FA,); runOnlyForDeploymentPostprocessing = 0; };
-6E01289F84D087C52703AFE9 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (,); runOnlyForDeploymentPostprocessing = 0; };
+6E01289F84D087C52703AFE9 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 8DC92A7312A3B538E4E7C589 = {isa = PBXContainerItemProxy; containerPortal = 244210E48437B6556980A702; proxyType = 1; remoteGlobalIDString = 637A6507B00B54DA0276D3BF; remoteInfo = WakeForce; };
 D3CDD4720ABC6C63F9FBAA97 = {isa = PBXTargetDependency; target = 637A6507B00B54DA0276D3BF; targetProxy = 8DC92A7312A3B538E4E7C589; };
 7EC2D2A6EFAA90D3403C7BCE = {isa = XCBuildConfiguration; name = Debug; buildSettings = {PRODUCT_NAME = "$(TARGET_NAME)"; PRODUCT_BUNDLE_IDENTIFIER = "com.wakeforce.wakeforceuitests"; CODE_SIGN_STYLE = "Automatic"; GENERATE_INFOPLIST_FILE = "YES"; TEST_TARGET_NAME = "WakeForce"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = "dwarf"; ENABLE_TESTABILITY = "YES"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";}; };
