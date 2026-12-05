@@ -4,6 +4,35 @@ import re,json
 ROOT=Path(__file__).resolve().parents[1]
 PAIRS='''
 Alarms|المنبهات
+Siren|صفارة إنذار
+Reveille|نداء الاستيقاظ
+Ignition|انطلاقة
+Pulse|نبض
+Daybreak|شروق
+Alarm sounds|أصوات المنبه
+Built-in sounds|أصوات جاهزة
+My audio|أصواتي
+Import audio from Files|استيراد صوت من الملفات
+Choose an unprotected MP3, M4A, WAV or another supported audio file. Pick the start of a clip up to 29 seconds long. The clip is copied to your iPhone and works offline.|اختر ملف MP3 أو M4A أو WAV غير محمي أو ملفاً صوتياً مدعوماً. حدّد بداية مقطع لا يتجاوز ٢٩ ثانية. يُحفظ المقطع على الآيفون ويعمل دون إنترنت.
+Delete sound|حذف الصوت
+Selected or used by an alarm. Choose another sound before deleting.|الصوت محدد أو مستخدم بمنبه. اختر صوتاً آخر قبل حذفه.
+Siren and Reveille are more insistent alarm patterns. Loudness still depends on iPhone volume. Remove headphones before testing; never hold the speaker near your ears.|صفارة الإنذار ونداء الاستيقاظ نمطان أكثر إلحاحاً. تعتمد شدة الصوت على مستوى صوت الآيفون. انزع السماعات قبل التجربة وأبعد مكبر الصوت عن أذنيك.
+Delete this sound?|هل تريد حذف هذا الصوت؟
+Import audio|استيراد صوت
+Imported audio|صوت مستورد
+Sound name|اسم الصوت
+Original duration|مدة الملف الأصلي
+Clip starts at|بداية المقطع
+Clip duration|مدة المقطع
+Only this clip is saved. Apple Music subscription tracks and DRM-protected files cannot be imported. You must have the audio file in Files.|يُحفظ هذا المقطع فقط. لا يمكن استيراد أغاني اشتراك Apple Music أو الملفات المحمية بحقوق رقمية. يجب أن يكون لديك ملف الصوت في تطبيق «الملفات».
+Import and select|استيراد واختيار
+Preparing audio…|جارٍ تجهيز الصوت…
+This audio cannot be decoded. Choose an unprotected audio file from Files.|تعذّرت قراءة هذا الصوت. اختر ملفاً صوتياً غير محمي من تطبيق «الملفات».
+Choose a start time inside the audio file.|اختر وقت بداية داخل مدة الملف الصوتي.
+The selected audio is empty or too short.|الملف الصوتي فارغ أو قصير جداً.
+This sound is missing. Import it again or choose a built-in sound.|هذا الصوت مفقود. استورده مجدداً أو اختر صوتاً جاهزاً.
+Your library holds up to 20 imported sounds. Delete an unused sound first.|تتسع المكتبة لـ٢٠ صوتاً مستورداً. احذف صوتاً غير مستخدم أولاً.
+WakeForce 1.1|WakeForce 1.1
 Allowed|مسموح
 Denied|مرفوض
 Not requested|لم يُطلب
@@ -175,7 +204,7 @@ Page %lld of 3|الصفحة %lld من ٣
 %lld / 15|%lld / ١٥
 '''
 translations=dict(line.split('|',1) for line in PAIRS.strip().splitlines())
-for key in ['WakeForce','WakeForce 1.0','Ignition','Pulse','Daybreak','STOP','OK','العربية']:
+for key in ['WakeForce','WakeForce 1.0','STOP','OK','العربية']:
     translations[key]=key
 for lang in ['en','ar']:
     directory=ROOT/'WakeForce'/f'{lang}.lproj'; directory.mkdir(exist_ok=True)

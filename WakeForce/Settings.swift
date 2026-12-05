@@ -58,7 +58,7 @@ struct SettingsView: View {
                 }
                 Section("Private by design") {
                     Text("Alarms, QR targets and statistics stay on your device. No account, ads, subscriptions or network service. iOS device backups may include your local app data.")
-                    Text("WakeForce 1.0").foregroundStyle(.secondary)
+                    Text("WakeForce 1.1").foregroundStyle(.secondary)
                 }
             }.navigationTitle("Settings")
         }

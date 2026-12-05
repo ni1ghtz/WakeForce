@@ -44,4 +44,14 @@ final class WakeForceUITests: XCTestCase {
         app.buttons["Delete"].tap()
         XCTAssertTrue(app.staticTexts["Make room for a better morning"].waitForExistence(timeout: 5))
     }
+    func testSoundLibraryHasInsistentSoundsAndImportControl() {
+        let app = launch(); app.buttons["addAlarm"].tap()
+        let soundLink = app.buttons["chooseAlarmSound"]
+        for _ in 0..<7 { if soundLink.isHittable { break }; app.swipeUp() }
+        soundLink.tap()
+        XCTAssertTrue(app.buttons["sound-Siren"].waitForExistence(timeout: 5))
+        app.buttons["sound-Reveille"].tap()
+        XCTAssertTrue(app.buttons["importAudio"].exists)
+        let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "Sound library"; shot.lifetime = .keepAlways; add(shot)
+    }
 }

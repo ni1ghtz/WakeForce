@@ -36,7 +36,7 @@ def verify(path):
         for key in ['NSAlarmKitUsageDescription','NSCameraUsageDescription','NSMotionUsageDescription']:
             assert info.get(key), 'Missing '+key
         assert 'UIBackgroundModes' not in info, 'Unexpected background claim'
-        for name in ['Ignition.wav','Pulse.wav','Daybreak.wav','PrivacyInfo.xcprivacy','en.lproj/Localizable.strings','ar.lproj/Localizable.strings']:
+        for name in ['Siren.wav','Reveille.wav','Ignition.wav','Pulse.wav','Daybreak.wav','PrivacyInfo.xcprivacy','en.lproj/Localizable.strings','ar.lproj/Localizable.strings']:
             assert prefix+name in names, 'Missing '+name
         assert archive.getinfo(executable).file_size > 10000, 'Suspiciously small binary'
         result={'ipa':str(path),'sha256':hashlib.sha256(Path(path).read_bytes()).hexdigest(),'architecture':'arm64','platform':'iOS device','bundleIdentifier':info['CFBundleIdentifier'],'minimumOSVersion':info.get('MinimumOSVersion'),'executableBytes':len(binary),'permissions':{key:info[key] for key in ['NSAlarmKitUsageDescription','NSCameraUsageDescription','NSMotionUsageDescription']},'codeSignatureLoadCommand':signature is not None,'signatureResourcesPresent':any(n.startswith(prefix+'_CodeSignature/') for n in names),'entitlements':entitlements,'provisioningProfilePresent':prefix+'embedded.mobileprovision' in names}

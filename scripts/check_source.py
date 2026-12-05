@@ -5,7 +5,7 @@ info=plistlib.loads((root/'WakeForce/Info.plist').read_bytes())
 assert info['NSAlarmKitUsageDescription']
 assert 'UIBackgroundModes' not in info
 assert 'NSAppTransportSecurity' not in info
-for name in ['Ignition','Pulse','Daybreak']:
+for name in ['Siren','Reveille','Ignition','Pulse','Daybreak']:
     with wave.open(str(root/'WakeForce/Resources'/f'{name}.wav')) as sound:
         assert 0<sound.getnframes()/sound.getframerate()<30
         assert sound.getsampwidth()==2 and sound.getnchannels()==1

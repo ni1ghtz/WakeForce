@@ -156,7 +156,7 @@ final class AlarmAudio {
             let session = AVAudioSession.sharedInstance()
             try session.setCategory(.playback, mode: .default, options: [.duckOthers])
             try session.setActive(true)
-            guard let url = Bundle.main.url(forResource: alarm.sound, withExtension: "wav") else { throw CocoaError(.fileNoSuchFile) }
+            guard let url = SoundFiles.url(for: alarm.sound) else { throw SoundImportError.missing }
             player = try AVAudioPlayer(contentsOf: url)
             player?.numberOfLoops = preview ? 0 : -1
             player?.volume = preview ? 0.15 : (alarm.escalating ? 0.15 : 0.7)

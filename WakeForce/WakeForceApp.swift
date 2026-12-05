@@ -166,7 +166,7 @@ struct AlarmEditor: View {
                     Text("Zero disables the check or backup. A backup is scheduled in advance. A wake-up check is scheduled after challenge completion; confirm from the dashboard to cancel it.").font(.footnote).foregroundStyle(.secondary)
                 }
                 Section("Sound & haptics") {
-                    Picker("Sound", selection: $alarm.sound) { ForEach(["Ignition", "Pulse", "Daybreak"], id: \.self) { Text($0).tag($0) } }
+                    NavigationLink { SoundPickerView(selection: $alarm.sound) } label: { LabeledContent("Sound", value: SoundLibrary.shared.name(for: alarm.sound)) }.accessibilityIdentifier("chooseAlarmSound")
                     Button("Preview sound") { previewWarning = true }
                     Toggle("Escalate foreground sound", isOn: $alarm.escalating)
                     Toggle("Foreground vibration", isOn: $alarm.vibration)

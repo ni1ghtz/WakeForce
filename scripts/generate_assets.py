@@ -15,6 +15,21 @@ for name,notes,beat in [('Ignition',[440,554.365,659.255,880],0.4),('Pulse',[329
         frames.extend(struct.pack('<h',int(0.65*32767*envelope*signal)))
     with wave.open(str(sounds/(name+'.wav')),'wb') as audio:
         audio.setnchannels(1); audio.setsampwidth(2); audio.setframerate(rate); audio.writeframes(frames)
+for name in ['Siren','Reveille']:
+    rate=22050; frames=bytearray(); phase=0.0
+    for i in range(rate*12):
+        t=i/rate
+        if name=='Siren':
+            frequency=650+450*(0.5+0.5*math.sin(2*math.pi*2.5*t))
+            pulse=t%0.5; envelope=min(1,pulse/0.008)*min(1,max(0,(0.46-pulse)/0.015))
+        else:
+            frequency=[784,988,1175,988][int(t/0.14)%4]
+            pulse=t%0.14; envelope=min(1,pulse/0.006)*min(1,max(0,(0.125-pulse)/0.01))
+        phase+=2*math.pi*frequency/rate
+        signal=(math.sin(phase)+0.3*math.sin(3*phase))/1.3
+        frames.extend(struct.pack('<h',int(0.82*32767*envelope*signal)))
+    with wave.open(str(sounds/(name+'.wav')),'wb') as audio:
+        audio.setnchannels(1); audio.setsampwidth(2); audio.setframerate(rate); audio.writeframes(frames)
 assets=ROOT/'Assets.xcassets'; icon=assets/'AppIcon.appiconset'; icon.mkdir(parents=True,exist_ok=True)
 (assets/'Contents.json').write_text(json.dumps({'info':{'author':'xcode','version':1}}))
 def distance_segment(x,y,ax,ay,bx,by):
@@ -40,4 +55,4 @@ def chunk(name,data): return struct.pack('>I',len(data))+name+data+struct.pack('
 png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',size,size,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(b''.join(rows),9))+chunk(b'IEND',b'')
 (icon/'AppIcon.png').write_bytes(png)
 (icon/'Contents.json').write_text(json.dumps({'images':[{'filename':'AppIcon.png','idiom':'universal','platform':'ios','size':'1024x1024'}],'info':{'author':'xcode','version':1}},indent=2))
-print('Generated three 12-second PCM sounds and opaque 1024px app icon')
+print('Generated five 12-second PCM sounds and opaque 1024px app icon')

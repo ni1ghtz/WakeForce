@@ -16,7 +16,7 @@ apprefs = [file(str(p.relative_to(ROOT)).replace('\\','/'), 'sourcecode.swift') 
 testrefs = [file('WakeForceTests/WakeForceTests.swift','sourcecode.swift')]
 uirefs = [file('WakeForceUITests/WakeForceUITests.swift','sourcecode.swift')]
 resources = [file('WakeForce/Assets.xcassets','folder.assetcatalog'), file('WakeForce/PrivacyInfo.xcprivacy','text.xml')]
-resources += [file('WakeForce/Resources/'+name+'.wav','audio.wav') for name in ['Ignition','Pulse','Daybreak']]
+resources += [file('WakeForce/Resources/'+name+'.wav','audio.wav') for name in ['Siren','Reveille','Ignition','Pulse','Daybreak']]
 for name in ['Localizable.strings','InfoPlist.strings']:
     children = []
     for language in ['en','ar']:

@@ -1,5 +1,7 @@
 # Platform limitations and operating behavior
 
+Version 1.1 supports imported audio clips in the app container's `Library/Sounds`. The app decodes a selected segment to 22,050 Hz mono 16-bit PCM WAV and caps it at 29 seconds to stay below the notification sound limit. Full-song background playback is not promised; the OS controls alarm sound repetition and may substitute a system sound if it cannot load a custom sound. Test a newly imported clip on the exact iOS/device with the screen locked. DRM-protected Apple Music/streaming tracks cannot be imported. File-provider content must first be accessible through Files; after conversion the saved clip works offline. Preview gain remains 15%, even for loud imported audio. Imported files are protected until first user authentication, so do not assume custom file availability before the first unlock after a restart. Existing alarms retain their previous sound until edited and saved.
+
 | Capability | iOS 26+ AlarmKit | iOS 18–25 fallback |
 |---|---|---|
 | OS-scheduled alarm | AlarmKit, explicit authorization | Local notification, explicit authorization |

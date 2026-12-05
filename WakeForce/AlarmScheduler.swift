@@ -68,6 +68,7 @@ final class AlarmScheduler {
     }
     func schedule(_ alarm: WakeAlarm) async throws {
         guard alarm.valid else { throw SchedulerError.invalid }
+        if alarm.enabled, SoundFiles.url(for: alarm.sound) == nil { throw SoundImportError.missing }
         try cancel(alarm.id)
         guard alarm.enabled else { return }
         // Bound fallback requests to 60: leave headroom below the platform's pending limit.

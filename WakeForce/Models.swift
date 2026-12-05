@@ -34,7 +34,7 @@ struct WakeAlarm: Codable, Identifiable, Equatable {
     var strict = false
     var confirmationMinutes = 5
     var backupMinutes = 10
-    var sound = "Ignition"
+    var sound = "Siren"
     var vibration = true
     var escalating = true
     var qrValue = ""

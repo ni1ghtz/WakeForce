@@ -8,6 +8,10 @@ Native SwiftUI iPhone alarm application. iOS 18+; built with Xcode 26+ and the i
 
 ## Use
 
+Version 1.1 adds **Siren** (the default for new alarms), **Reveille**, and an offline imported-audio library. Existing alarms keep their selected sounds. Open an alarm → **Sound & haptics → Sound → My audio → Import audio from Files**. Select an unprotected audio file, give it a name and choose the clip start. WakeForce decodes up to 29 seconds into mono 16-bit PCM WAV at 22,050 Hz in `Library/Sounds`, then selects the clip for that alarm. Return to the editor, use the reduced-gain preview if desired, and **Save** the alarm to schedule the new sound. Imported clips are also used by snooze, backup and wake-up checks.
+
+MP3, M4A, WAV and other AVAudioFile-decodable inputs are supported; a supported file extension alone does not guarantee its codec is decodable. Streaming services and DRM-protected subscription downloads are not supported. Obtain an ordinary audio file through Files first. No upload or server is involved. Up to 20 clips can be saved; selected clips and clips referenced by an alarm cannot be deleted until another sound is selected. Only the chosen clip is retained; the original song is not copied in full. Imported audio and library metadata remain on-device and may be included in iOS backups.
+
 1. Review onboarding and grant alarm permission. On iOS 26+, WakeForce uses AlarmKit. iOS 18–25 use local notifications with materially weaker delivery behavior.
 2. Tap +, choose a time, repeat days, label and challenge. Math supports 1–20 randomized questions and three difficulty levels. Memory uses a randomized sequence; shake counts gentle motion; QR compares scanned content exactly against your locally saved target.
 3. Configure snooze (1–30 minutes), strict mode, a wake-up check and a backup (0 disables each). Strict mode removes in-app snooze. The emergency flow requires typing `STOP` and records the outcome.
@@ -57,7 +61,7 @@ See [installation instructions](docs/INSTALLATION.md), [platform limitations](do
 - `AlarmScheduler.swift`: availability-gated AlarmKit, local notification fallback, persistent OS identifier ledger, explicit scheduling failures and capacity protection.
 - `AppStore.swift`: main-actor app state, scheduling and completion flows, audio, notification routing, history and confirmation persistence.
 - `WakeForceApp.swift`, `Challenges.swift`, `Settings.swift`: dashboard, editor, ringing and all challenges, AVFoundation QR scanner, Core Motion, diagnostics, statistics, safety and onboarding.
-- Original 12-second, mono 16-bit PCM alarm sounds are bundled for system delivery; foreground playback can loop with controlled app gain. Preview stops after four seconds at 15% app gain. iOS controls actual hardware loudness.
+- Five original 12-second, mono 16-bit PCM alarm sounds are bundled for system delivery, including two insistent patterns; foreground playback can loop with controlled app gain. Preview stops after four seconds at 15% app gain. iOS controls actual hardware loudness. More insistent sounds do not override the system volume or guarantee waking.
 
 App data is atomically saved in Application Support with protection until first authentication. No application network calls. iOS backups may include the data. A corrupt file is preserved and future writes are blocked rather than silently overwriting it. The OS alarm ledger is retained in UserDefaults, declared in the privacy manifest. QR content is neither executed nor opened as a URL.
 
