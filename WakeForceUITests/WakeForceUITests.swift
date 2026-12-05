@@ -31,7 +31,10 @@ final class WakeForceUITests: XCTestCase {
     }
     func testSaveEditAndDeleteDisabledAlarm() {
         let app = launch(); app.buttons["addAlarm"].tap()
-        app.switches["Enabled"].tap()
+        let enabled = app.switches["Enabled"]
+        // SwiftUI exposes a row-sized switch wrapper; tap the trailing thumb.
+        enabled.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        XCTAssertEqual(enabled.value as? String, "0")
         app.buttons["saveAlarm"].tap()
         XCTAssertTrue(app.buttons["editAlarm"].waitForExistence(timeout: 5))
         app.buttons["editAlarm"].tap()

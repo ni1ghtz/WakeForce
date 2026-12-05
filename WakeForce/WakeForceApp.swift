@@ -55,7 +55,7 @@ struct Dashboard: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     VStack(alignment: .leading, spacing: 12) {
-                        Label("RISE WITH INTENTION", systemImage: "sunrise.fill").font(.caption.weight(.bold)).tracking(2).foregroundStyle(.orange)
+                        Label("RISE WITH INTENTION", systemImage: "sunrise.fill").font(.caption.weight(.bold)).tracking(WakeLocale.current.language.languageCode?.identifier == "ar" ? 0 : 2).foregroundStyle(.orange)
                         Text("Own your morning.").font(.system(.largeTitle, design: .rounded, weight: .bold))
                         if let next { Text(next, style: .relative).font(.title2.monospacedDigit()); Text("Until your next alarm").foregroundStyle(.secondary) }
                         else { Text("Your next chapter starts here.").foregroundStyle(.secondary) }
