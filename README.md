@@ -2,6 +2,8 @@
 
 Native SwiftUI iPhone alarm application. iOS 18+; built with Xcode 26+ and the iOS 26+ SDK. No dependencies, ads, accounts, subscriptions, analytics or backend. English and Arabic, including RTL; dark, light and system appearance. All sources and procedural artwork/audio are included.
 
+**Verified build:** [Actions run 47529343606](https://github.com/ni1ghtz/WakeForce/actions/runs/47529343606), Xcode 26.3 / SDK 26.2, 11 tests passed. The real unsigned device IPA is saved locally at `dist/WakeForce.ipa`; [download the actual GitHub artifact](https://github.com/ni1ghtz/WakeForce/actions/runs/47529343606/artifacts/15936743998). See the [test report](docs/TEST_REPORT.md) for hashes, provenance and remaining physical-device acceptance checks. Successful compilation and simulator tests do not certify every hardware alarm behavior.
+
 **Do not treat an unsigned IPA as directly installable.** Re-sign it using your sideloading tool and an Apple-issued identity/profile valid for your device. WakeForce does not bypass signing, security or system dismissal.
 
 ## Use
