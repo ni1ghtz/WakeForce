@@ -23,6 +23,7 @@
 "Cancel" = "Cancel";
 "Cancel sleep log" = "Cancel sleep log";
 "Cell %lld" = "Cell %lld";
+"Cell %lld, order %lld" = "Cell %lld, order %lld";
 "Challenge" = "Challenge";
 "Challenges completed" = "Challenges completed";
 "Challenges protect dismissal inside WakeForce. iOS always allows you to stop its system alarm." = "Challenges protect dismissal inside WakeForce. iOS always allows you to stop its system alarm.";

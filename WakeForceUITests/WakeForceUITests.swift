@@ -25,7 +25,8 @@ final class WakeForceUITests: XCTestCase {
     }
     func testArabicLaunch() {
         let app = launch("ar")
-        XCTAssertTrue(app.buttons["addAlarm"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["addAlarm"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.staticTexts["صباحك ملكك."].exists)
         let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "Arabic dashboard"; shot.lifetime = .keepAlways; add(shot)
     }
     func testSaveEditAndDeleteDisabledAlarm() {

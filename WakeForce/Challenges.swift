@@ -92,7 +92,7 @@ struct ChallengeView: View {
                                 if revealing, let position = sequence.firstIndex(of: index) { Text("\(position + 1)").font(.title.bold()) }
                                 else { Text("\(index + 1)").font(.caption).foregroundStyle(.secondary) }
                             }.frame(minHeight: 70)
-                        }.accessibilityLabel(Text("Cell \(index + 1)")).disabled(revealing || solved)
+                        }.accessibilityLabel(memoryLabel(index)).disabled(revealing || solved)
                     }
                 }
                 if revealing { Text("The pattern hides after 5 seconds.").font(.footnote) }
@@ -116,6 +116,10 @@ struct ChallengeView: View {
     private func prepareMemory() {
         entered = []; sequence = Array((0..<9).shuffled().prefix(alarm.difficulty == .hard ? 6 : (alarm.difficulty == .medium ? 5 : 3)))
         revealing = true; memoryRound += 1
+    }
+    private func memoryLabel(_ index: Int) -> Text {
+        if revealing, let position = sequence.firstIndex(of: index) { return Text("Cell \(index + 1), order \(position + 1)") }
+        return Text("Cell \(index + 1)")
     }
 }
 

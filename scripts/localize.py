@@ -170,6 +170,7 @@ Wake-up check minutes: %lld|دقائق تأكيد الاستيقاظ: %lld
 Backup minutes: %lld|دقائق المنبه الاحتياطي: %lld
 Question %lld of %lld|السؤال %lld من %lld
 Cell %lld|الخانة %lld
+Cell %lld, order %lld|الخانة %lld، الترتيب %lld
 Page %lld of 3|الصفحة %lld من ٣
 %lld / 15|%lld / ١٥
 '''

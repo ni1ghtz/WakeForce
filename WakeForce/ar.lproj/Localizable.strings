@@ -23,6 +23,7 @@
 "Cancel" = "إلغاء";
 "Cancel sleep log" = "إلغاء تسجيل النوم";
 "Cell %lld" = "الخانة %lld";
+"Cell %lld, order %lld" = "الخانة %lld، الترتيب %lld";
 "Challenge" = "التحدي";
 "Challenges completed" = "التحديات المكتملة";
 "Challenges protect dismissal inside WakeForce. iOS always allows you to stop its system alarm." = "تحمي التحديات الإيقاف داخل WakeForce. يتيح iOS دائماً إيقاف منبه النظام.";
