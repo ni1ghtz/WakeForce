@@ -4,6 +4,9 @@ import re,json
 ROOT=Path(__file__).resolve().parents[1]
 PAIRS='''
 Alarms|المنبهات
+Open WakeForce|فتح WakeForce
+Alarm ID|معرّف المنبه
+Stop|إيقاف
 Insights|الإحصاءات
 Settings|الإعدادات
 RISE WITH INTENTION|ابدأ يومك بإرادة

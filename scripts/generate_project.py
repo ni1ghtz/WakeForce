@@ -39,7 +39,7 @@ for name, refs, producttype in [('WakeForce',apprefs,'application'), ('WakeForce
     products.append(product)
     settings = {'PRODUCT_NAME':'$(TARGET_NAME)', 'PRODUCT_BUNDLE_IDENTIFIER':'com.wakeforce.'+name.lower(), 'CODE_SIGN_STYLE':'Automatic','GENERATE_INFOPLIST_FILE':'YES'}
     if name=='WakeForce': settings.update({'GENERATE_INFOPLIST_FILE':'NO','INFOPLIST_FILE':'WakeForce/Info.plist','ASSETCATALOG_COMPILER_APPICON_NAME':'AppIcon'})
-    elif name=='WakeForceTests': settings.update({'TEST_HOST':'$(BUILT_PRODUCTS_DIR)/WakeForce.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WakeForce','BUNDLE_LOADER':'$(TEST_HOST)'})
+    elif name=='WakeForceTests': settings.update({'TEST_HOST':'$(BUILT_PRODUCTS_DIR)/WakeForce.app/WakeForce','BUNDLE_LOADER':'$(TEST_HOST)'})
     else: settings['TEST_TARGET_NAME']='WakeForce'
     phases = [phase(name+'sources','PBXSourcesBuildPhase',refs),phase(name+'frameworks','PBXFrameworksBuildPhase',[])]
     if name=='WakeForce': phases.append(phase(name+'resources','PBXResourcesBuildPhase',resources))

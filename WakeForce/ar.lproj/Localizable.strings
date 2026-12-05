@@ -1,5 +1,6 @@
 "%lld / 15" = "%lld / ١٥";
 "Add alarm" = "إضافة منبه";
+"Alarm ID" = "معرّف المنبه";
 "Alarm backend" = "نظام جدولة المنبهات";
 "Alarm permission is required. Open Settings to allow alarms." = "إذن المنبهات مطلوب. افتح الإعدادات للسماح بها.";
 "Alarms" = "المنبهات";
@@ -68,6 +69,7 @@
 "On older iOS, notifications are brief alerts, not continuous alarms. Focus, silent mode, notification permissions, sound settings and system limits can prevent audible delivery. No critical-alert entitlement is used." = "في إصدارات iOS الأقدم تكون الإشعارات تنبيهات قصيرة وليست منبهات مستمرة. قد تمنع إعدادات التركيز والصامت والأذونات والصوت وقيود النظام صدور الصوت. لا يُستخدم استحقاق التنبيهات الحرجة.";
 "Once" = "مرة واحدة";
 "Open Settings" = "فتح الإعدادات";
+"Open WakeForce" = "فتح WakeForce";
 "Open WakeForce to complete your challenge." = "افتح WakeForce لإكمال التحدي.";
 "Open camera" = "فتح الكاميرا";
 "Original sounds. Purposeful challenges. A calmer start, earned." = "أصوات أصلية وتحديات هادفة لبداية أهدأ تستحقها.";
@@ -117,6 +119,7 @@
 "Start sleep log" = "بدء تسجيل النوم";
 "Start wake challenge" = "بدء تحدي الاستيقاظ";
 "Status" = "الحالة";
+"Stop" = "إيقاف";
 "Stop alarm" = "إيقاف المنبه";
 "Strict mode" = "الوضع الصارم";
 "Strict mode removes in-app snooze. iOS stop controls and emergency dismissal remain available." = "يمنع الوضع الصارم الغفوة داخل التطبيق. تظل أدوات إيقاف iOS والإيقاف الطارئ متاحة.";

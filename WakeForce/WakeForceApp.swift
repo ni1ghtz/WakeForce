@@ -18,6 +18,7 @@ struct WakeForceApp: App {
                     bridge.onAlarm = { id in store.ring(id: id) }
                     UNUserNotificationCenter.current().delegate = bridge
                     await store.refreshPermission()
+                    store.openPendingAlarm()
                     await store.scheduler.observe { id in store.ring(id: id) }
                 }
         }
@@ -41,7 +42,8 @@ struct RootView: View {
             Button("OK") { store.error = nil }
         } message: { Text(store.error ?? "") }
         .onReceive(timer) { _ in if phase == .active { store.tick() } }
-        .onChange(of: phase) { _, value in if value == .active { Task { await store.refreshPermission() } } }
+        .onReceive(NotificationCenter.default.publisher(for: .init("WakeForce.openAlarm"))) { _ in store.openPendingAlarm() }
+        .onChange(of: phase) { _, value in if value == .active { store.openPendingAlarm(); Task { await store.refreshPermission() } } }
     }
 }
 

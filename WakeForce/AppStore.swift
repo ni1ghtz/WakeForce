@@ -27,6 +27,10 @@ final class AppStore: ObservableObject {
     }
     func report(_ operation: () throws -> Void) { do { try operation() } catch { self.error = error.localizedDescription } }
     func refreshPermission() async { permission = await scheduler.status() }
+    func openPendingAlarm() {
+        guard let value = UserDefaults.standard.string(forKey: "WakeForce.openAlarm"), let id = UUID(uuidString: value) else { return }
+        UserDefaults.standard.removeObject(forKey: "WakeForce.openAlarm"); ring(id: id)
+    }
     func authorize() async {
         do { try await scheduler.authorize() } catch { self.error = error.localizedDescription }
         await refreshPermission()

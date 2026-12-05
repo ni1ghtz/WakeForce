@@ -2,6 +2,21 @@ import SwiftUI
 import UserNotifications
 import AlarmKit
 import ActivityKit
+import AppIntents
+
+@available(iOS 26.0, *)
+struct OpenWakeChallenge: LiveActivityIntent {
+    static var title: LocalizedStringResource = "Open WakeForce"
+    static var openAppWhenRun = true
+    @Parameter(title: "Alarm ID") var alarmID: String
+    init() { alarmID = "" }
+    init(alarmID: String) { self.alarmID = alarmID }
+    @MainActor func perform() async throws -> some IntentResult {
+        UserDefaults.standard.set(alarmID, forKey: "WakeForce.openAlarm")
+        NotificationCenter.default.post(name: .init("WakeForce.openAlarm"), object: nil)
+        return .result()
+    }
+}
 
 @available(iOS 26.0, *)
 struct WakeMetadata: AlarmMetadata { var alarmID: String }
@@ -99,9 +114,9 @@ final class AlarmScheduler {
     private func native(_ alarm: WakeAlarm, schedule: Alarm.Schedule) async throws {
         let id = reserve(alarm)
         // The original 26.0 initializer remains supported in newer SDKs (deprecated only).
-        let alert = AlarmPresentation.Alert(title: LocalizedStringResource(stringLiteral: alarm.label), stopButton: AlarmButton(text: "Stop", textColor: .white, systemImageName: "stop.fill"))
+        let alert = AlarmPresentation.Alert(title: LocalizedStringResource(stringLiteral: alarm.label), stopButton: AlarmButton(text: "Stop", textColor: .white, systemImageName: "stop.fill"), secondaryButton: AlarmButton(text: "Open WakeForce", textColor: .white, systemImageName: "arrow.up.forward.app"), secondaryButtonBehavior: .custom)
         let attributes = AlarmAttributes(presentation: AlarmPresentation(alert: alert), metadata: WakeMetadata(alarmID: alarm.id.uuidString), tintColor: Color.orange)
-        let configuration = AlarmManager.AlarmConfiguration<WakeMetadata>.alarm(schedule: schedule, attributes: attributes, sound: .named(alarm.sound + ".wav"))
+        let configuration = AlarmManager.AlarmConfiguration<WakeMetadata>.alarm(schedule: schedule, attributes: attributes, secondaryIntent: OpenWakeChallenge(alarmID: alarm.id.uuidString), sound: .named(alarm.sound + ".wav"))
         _ = try await AlarmManager.shared.schedule(id: id, configuration: configuration)
     }
     private func notification(_ alarm: WakeAlarm, date: Date) async throws {

@@ -1,5 +1,6 @@
 "%lld / 15" = "%lld / 15";
 "Add alarm" = "Add alarm";
+"Alarm ID" = "Alarm ID";
 "Alarm backend" = "Alarm backend";
 "Alarm permission is required. Open Settings to allow alarms." = "Alarm permission is required. Open Settings to allow alarms.";
 "Alarms" = "Alarms";
@@ -68,6 +69,7 @@
 "On older iOS, notifications are brief alerts, not continuous alarms. Focus, silent mode, notification permissions, sound settings and system limits can prevent audible delivery. No critical-alert entitlement is used." = "On older iOS, notifications are brief alerts, not continuous alarms. Focus, silent mode, notification permissions, sound settings and system limits can prevent audible delivery. No critical-alert entitlement is used.";
 "Once" = "Once";
 "Open Settings" = "Open Settings";
+"Open WakeForce" = "Open WakeForce";
 "Open WakeForce to complete your challenge." = "Open WakeForce to complete your challenge.";
 "Open camera" = "Open camera";
 "Original sounds. Purposeful challenges. A calmer start, earned." = "Original sounds. Purposeful challenges. A calmer start, earned.";
@@ -117,6 +119,7 @@
 "Start sleep log" = "Start sleep log";
 "Start wake challenge" = "Start wake challenge";
 "Status" = "Status";
+"Stop" = "Stop";
 "Stop alarm" = "Stop alarm";
 "Strict mode" = "Strict mode";
 "Strict mode removes in-app snooze. iOS stop controls and emergency dismissal remain available." = "Strict mode removes in-app snooze. iOS stop controls and emergency dismissal remain available.";
