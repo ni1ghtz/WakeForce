@@ -4,6 +4,18 @@ import re,json
 ROOT=Path(__file__).resolve().parents[1]
 PAIRS='''
 Alarms|المنبهات
+Allowed|مسموح
+Denied|مرفوض
+Not requested|لم يُطلب
+Unknown|غير معروف
+Not allowed|غير مسموح
+Sound allowed|الصوت مسموح
+Sound disabled|الصوت معطّل
+Restricted|مقيّد
+Scheduled system alarms|منبهات النظام المجدولة
+Action needed|مطلوب إجراء
+Dismiss message|إخفاء الرسالة
+Finish wake-up|إنهاء الاستيقاظ
 Open WakeForce|فتح WakeForce
 Alarm ID|معرّف المنبه
 Stop|إيقاف

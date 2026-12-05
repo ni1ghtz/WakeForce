@@ -1,4 +1,5 @@
 "%lld / 15" = "%lld / ١٥";
+"Action needed" = "مطلوب إجراء";
 "Add alarm" = "إضافة منبه";
 "Alarm ID" = "معرّف المنبه";
 "Alarm backend" = "نظام جدولة المنبهات";
@@ -8,6 +9,7 @@
 "Allow alarms" = "السماح بالمنبهات";
 "Allow alarms, review the system limits, and test a real alarm on your device. iOS always retains its system stop controls." = "اسمح بالمنبهات وراجع قيود النظام واختبر منبهاً حقيقياً على جهازك. يحتفظ iOS دائماً بأدوات إيقاف النظام.";
 "Allow camera access in Settings to scan your QR code." = "اسمح باستخدام الكاميرا في الإعدادات لمسح رمز QR.";
+"Allowed" = "مسموح";
 "Answer" = "الإجابة";
 "Appearance" = "المظهر";
 "Authorization" = "الإذن";
@@ -33,9 +35,11 @@
 "Delete" = "حذف";
 "Delete alarm" = "حذف المنبه";
 "Delete this alarm?" = "هل تريد حذف هذا المنبه؟";
+"Denied" = "مرفوض";
 "Device media volume" = "مستوى صوت الوسائط";
 "Diagnostics" = "التشخيص";
 "Difficulty" = "الصعوبة";
+"Dismiss message" = "إخفاء الرسالة";
 "Edit alarm" = "تعديل المنبه";
 "Emergency dismissal" = "إيقاف طارئ";
 "Emergency dismissals" = "مرات الإيقاف الطارئ";
@@ -44,6 +48,7 @@
 "Escalate foreground sound" = "تصاعد الصوت أثناء فتح التطبيق";
 "Escalation and vibration apply while WakeForce is active. System alarm volume and haptics are controlled by iOS." = "يعمل التصاعد والاهتزاز أثناء نشاط WakeForce. يتحكم iOS في صوت منبه النظام واهتزازه.";
 "Exact QR content" = "محتوى رمز QR المطابق";
+"Finish wake-up" = "إنهاء الاستيقاظ";
 "Force-quitting or suspending WakeForce stops in-app audio, motion challenges and timers. Previously accepted system alarms and local notifications are system-managed; always test your exact iOS version and device. An app cannot prevent uninstalling, shutdown, permission revocation or system dismissal." = "يوقف إغلاق WakeForce قسرياً أو تعليقه الصوت والتحديات والمؤقتات داخله. يدير النظام المنبهات والإشعارات المقبولة مسبقاً؛ اختبر دائماً جهازك وإصدار iOS. لا يستطيع التطبيق منع الحذف أو إيقاف الجهاز أو سحب الأذونات أو الإيقاف من النظام.";
 "Foreground vibration" = "اهتزاز أثناء فتح التطبيق";
 "Gently move your phone" = "حرّك هاتفك برفق";
@@ -65,6 +70,8 @@
 "Media volume is not the system alarm volume. WakeForce cannot read Focus, silent switch state, or all system alarm settings." = "صوت الوسائط ليس صوت منبه النظام. لا يستطيع WakeForce قراءة حالة التركيز أو الوضع الصامت أو جميع إعدادات منبهات النظام.";
 "Meet your morning force." = "تعرّف على قوة صباحك.";
 "Motion is unavailable. Use emergency dismissal." = "استشعار الحركة غير متاح. استخدم الإيقاف الطارئ.";
+"Not allowed" = "غير مسموح";
+"Not requested" = "لم يُطلب";
 "OK" = "OK";
 "On older iOS, notifications are brief alerts, not continuous alarms. Focus, silent mode, notification permissions, sound settings and system limits can prevent audible delivery. No critical-alert entitlement is used." = "في إصدارات iOS الأقدم تكون الإشعارات تنبيهات قصيرة وليست منبهات مستمرة. قد تمنع إعدادات التركيز والصامت والأذونات والصوت وقيود النظام صدور الصوت. لا يُستخدم استحقاق التنبيهات الحرجة.";
 "Once" = "مرة واحدة";
@@ -97,6 +104,7 @@
 "Repeat" = "التكرار";
 "Repeats follow the device calendar and local time. Recheck alarms after travel, daylight-saving changes, restoring a backup or reinstalling. Backups are scheduled independently; they are not proof that you woke up. A wake-up check is scheduled only after in-app completion." = "تتبع التكرارات تقويم الجهاز وتوقيته المحلي. راجع المنبهات بعد السفر أو تغيير التوقيت الصيفي أو استعادة نسخة احتياطية أو إعادة التثبيت. تُجدول المنبهات الاحتياطية مستقلة ولا تثبت استيقاظك. يُجدول تأكيد الاستيقاظ بعد الإكمال داخل التطبيق فقط.";
 "Request alarm permission" = "طلب إذن المنبهات";
+"Restricted" = "مقيّد";
 "Review onboarding" = "مراجعة المقدمة";
 "STOP" = "STOP";
 "Safety net" = "شبكة الأمان";
@@ -105,6 +113,7 @@
 "Scan QR code" = "مسح رمز QR";
 "Scan target QR code" = "مسح رمز QR المستهدف";
 "Scan your saved QR code" = "امسح رمز QR المحفوظ";
+"Scheduled system alarms" = "منبهات النظام المجدولة";
 "Scheduling" = "الجدولة";
 "Settings" = "الإعدادات";
 "Shake gently with a secure grip. If movement, vision, hearing or camera access is difficult, choose another challenge or use emergency dismissal." = "حرّك الهاتف برفق مع إمساكه بإحكام. إذا صعبت الحركة أو الرؤية أو السمع أو استخدام الكاميرا، اختر تحدياً آخر أو استخدم الإيقاف الطارئ.";
@@ -115,6 +124,8 @@
 "Snoozes" = "مرات الغفوة";
 "Sound" = "الصوت";
 "Sound & haptics" = "الصوت والاهتزاز";
+"Sound allowed" = "الصوت مسموح";
+"Sound disabled" = "الصوت معطّل";
 "Start a sleep log on the Alarms tab. Complete a morning challenge to record its duration." = "ابدأ سجل النوم من تبويب المنبهات. أكمل تحدي الصباح لتسجيل مدته.";
 "Start sleep log" = "بدء تسجيل النوم";
 "Start wake challenge" = "بدء تحدي الاستيقاظ";
@@ -136,6 +147,7 @@
 "Too many scheduled notifications. Reduce repeats or backup alarms." = "الإشعارات المجدولة كثيرة. قلّل التكرارات أو المنبهات الاحتياطية.";
 "Try again" = "حاول مجدداً";
 "Type STOP to confirm." = "اكتب STOP للتأكيد.";
+"Unknown" = "غير معروف";
 "Until your next alarm" = "حتى منبهك القادم";
 "Use this if you feel unwell, cannot safely complete a challenge, or need to stop immediately. This is recorded as an emergency dismissal." = "استخدم هذا إذا شعرت بتوعك أو تعذّر إكمال التحدي بأمان أو احتجت للإيقاف فوراً. يُسجل ذلك كإيقاف طارئ.";
 "Volume & movement" = "الصوت والحركة";

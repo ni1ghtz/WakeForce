@@ -69,6 +69,7 @@ struct DiagnosticsView: View {
     @EnvironmentObject var store: AppStore
     @State private var camera = ""
     @State private var pending = 0
+    @State private var scheduled = 0
     var body: some View {
         List {
             Section("Status") {
@@ -76,6 +77,7 @@ struct DiagnosticsView: View {
                 LabeledContent("Authorization", value: store.permission)
                 LabeledContent("Camera", value: camera)
                 LabeledContent("Pending notifications", value: "\(pending)")
+                LabeledContent("Scheduled system alarms", value: "\(scheduled)")
                 LabeledContent("Device media volume", value: AVAudioSession.sharedInstance().outputVolume.formatted(.percent))
                 Text("Media volume is not the system alarm volume. WakeForce cannot read Focus, silent switch state, or all system alarm settings.").font(.footnote).foregroundStyle(.secondary)
             }
@@ -83,14 +85,21 @@ struct DiagnosticsView: View {
                 Button("Request alarm permission") { Task { await store.authorize() } }
                 Button("Open Settings") { if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) } }
                 Button("Refresh diagnostics") { Task { await refresh() } }
-                Button("Test ringing screen") { var sample = WakeAlarm(); sample.label = String(localized: "Test alarm"); sample.confirmationMinutes = 0; sample.backupMinutes = 0; sample.strict = false; sample.questions = 1; store.ringing = sample; store.audio.start(sample) }
+                Button("Test ringing screen") { var sample = WakeAlarm(); sample.label = WakeLocale.text("Test alarm"); sample.confirmationMinutes = 0; sample.backupMinutes = 0; sample.strict = false; sample.questions = 1; store.ringing = sample; store.audio.start(sample) }
                 Text("Test mode creates no system alarm. Use a real alarm a few minutes ahead to test Lock Screen delivery on your iPhone.").font(.footnote)
             }
         }.navigationTitle("Diagnostics").task { await refresh() }
     }
     private func refresh() async {
         await store.refreshPermission()
-        camera = String(describing: AVCaptureDevice.authorizationStatus(for: .video))
+        switch AVCaptureDevice.authorizationStatus(for: .video) {
+        case .authorized: camera = WakeLocale.text("Allowed")
+        case .denied: camera = WakeLocale.text("Denied")
+        case .notDetermined: camera = WakeLocale.text("Not requested")
+        case .restricted: camera = WakeLocale.text("Restricted")
+        @unknown default: camera = WakeLocale.text("Unknown")
+        }
+        do { scheduled = try await store.scheduler.scheduledCount() } catch { store.error = error.localizedDescription }
         pending = await UNUserNotificationCenter.current().pendingNotificationRequests().count
     }
 }

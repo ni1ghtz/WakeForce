@@ -12,6 +12,7 @@ struct RingingView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 28) {
+                ErrorNotice()
                 Image(systemName: "sunrise.fill").font(.system(size: 60)).foregroundStyle(.orange).accessibilityHidden(true)
                 Text("Time to rise.").font(.system(.largeTitle, design: .rounded, weight: .bold))
                 Text(alarm.label).font(.title2)
@@ -62,8 +63,9 @@ struct ChallengeView: View {
                 Text(equation.text).font(.system(.largeTitle, design: .rounded, weight: .bold)).minimumScaleFactor(0.5)
                 TextField("Answer", text: $answer).keyboardType(.numberPad).textFieldStyle(.roundedBorder).font(.title).accessibilityIdentifier("mathAnswer")
                 Button("Check answer") {
-                    let normalized = answer.compactMap { $0.wholeNumberValue }.map(String.init).joined()
-                    if Int(normalized) == equation.answer {
+                    let digits = answer.trimmingCharacters(in: .whitespacesAndNewlines)
+                    let normalized = digits.compactMap { $0.wholeNumberValue }.map(String.init).joined()
+                    if normalized.count == digits.count, Int(normalized) == equation.answer {
                         completed += 1; incorrect = false; answer = ""
                         if completed >= alarm.questions { finish() } else { equation = .random(alarm.difficulty) }
                     } else { incorrect = true; answer = "" }
@@ -99,6 +101,7 @@ struct ChallengeView: View {
                 Text("Scan your saved QR code").font(.headline)
                 Button("Open camera") { scanner = true }.buttonStyle(ForceButtonStyle()).disabled(solved)
             }
+            if solved { Button("Finish wake-up") { completion() }.buttonStyle(ForceButtonStyle()) }
             if incorrect { Text("Try again").foregroundStyle(.red).accessibilityAddTraits(.updatesFrequently) }
         }
         .task { equation = .random(alarm.difficulty); if alarm.challenge == .memory { prepareMemory() }; if alarm.challenge == .shake { motion.start() } }
@@ -180,7 +183,7 @@ final class CameraController: UIViewController, AVCaptureMetadataOutputObjectsDe
     override func viewDidLayoutSubviews() { super.viewDidLayoutSubviews(); preview?.frame = view.bounds }
     func stop() { queue.async { [session] in session.stopRunning() } }
     private func showError() {
-        let label = UILabel(); label.text = String(localized: "Camera unavailable. Use emergency dismissal if needed."); label.numberOfLines = 0; label.textAlignment = .center
+        let label = UILabel(); label.text = WakeLocale.text("Camera unavailable. Use emergency dismissal if needed."); label.numberOfLines = 0; label.textAlignment = .center
         label.frame = view.bounds.insetBy(dx: 24, dy: 80); label.autoresizingMask = [.flexibleWidth, .flexibleHeight]; view.addSubview(label)
     }
     func metadataOutput(_ output: AVCaptureMetadataOutput, didOutput metadataObjects: [AVMetadataObject], from connection: AVCaptureConnection) {

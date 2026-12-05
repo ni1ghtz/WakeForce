@@ -57,8 +57,14 @@ jobs:
       - name: Run unit and UI tests
         run: |
           set -euo pipefail
-          xcodebuild test -project WakeForce.xcodeproj -scheme WakeForce -destination "platform=iOS Simulator,id=$SIMULATOR_ID" -derivedDataPath build/tests -resultBundlePath logs/Tests.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | tee logs/tests.log
-          xcrun xcresulttool get test-results summary --path logs/Tests.xcresult --format json > logs/test-summary.json
+          xcodebuild test -project WakeForce.xcodeproj -scheme WakeForce -destination "platform=iOS Simulator,id=$SIMULATOR_ID" -parallel-testing-enabled NO -derivedDataPath build/tests -resultBundlePath logs/Tests.xcresult ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO 2>&1 | tee logs/tests.log
+      - name: Export test report and screenshots
+        if: always()
+        run: |
+          if [ -d logs/Tests.xcresult ]; then
+            xcrun xcresulttool get test-results summary --path logs/Tests.xcresult --format json > logs/test-summary.json
+            xcrun xcresulttool export attachments --path logs/Tests.xcresult --output-path logs/screenshots
+          fi
       - name: Import optional signing materials
         if: env.SIGNED_BUILD == 'true'
         env:
@@ -109,6 +115,7 @@ jobs:
           (cd build/package && ditto -c -k --sequesterRsrc --keepParent Payload ../../dist/WakeForce.ipa)
           python3 scripts/verify_ipa.py dist/WakeForce.ipa --report dist/verification.json | tee logs/ipa-verification.txt
           shasum -a 256 dist/WakeForce.ipa > dist/SHA256SUMS.txt
+          git archive --format=zip --output=dist/WakeForce-source.zip HEAD
       - uses: actions/upload-artifact@v4
         with:
           name: WakeForce-iphone-arm64

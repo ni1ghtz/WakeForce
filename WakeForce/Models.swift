@@ -1,5 +1,18 @@
 import Foundation
 
+enum WakeLocale {
+    static var current: Locale {
+        let preference = UserDefaults.standard.string(forKey: "language") ?? "system"
+        return preference == "system" ? .current : Locale(identifier: preference)
+    }
+    static var calendar: Calendar { var value = Calendar.current; value.locale = current; return value }
+    static func text(_ key: String) -> String {
+        let language = UserDefaults.standard.string(forKey: "language") ?? "system"
+        let bundle = language == "system" ? Bundle.main : Bundle.main.path(forResource: language, ofType: "lproj").flatMap(Bundle.init(path:)) ?? .main
+        return bundle.localizedString(forKey: key, value: key, table: nil)
+    }
+}
+
 enum ChallengeKind: String, Codable, CaseIterable, Identifiable {
     case math, shake, memory, qr
     var id: String { rawValue }
@@ -39,7 +52,7 @@ struct WakeAlarm: Codable, Identifiable, Equatable {
     }
     var timeText: String {
         let date = Calendar.current.date(from: DateComponents(hour: hour, minute: minute)) ?? .now
-        return date.formatted(date: .omitted, time: .shortened)
+        return date.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(WakeLocale.current))
     }
 }
 struct WakeEvent: Codable, Identifiable {

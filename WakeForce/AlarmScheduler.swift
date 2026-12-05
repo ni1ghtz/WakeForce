@@ -39,9 +39,21 @@ final class AlarmScheduler {
         }
     }
     func status() async -> String {
-        if #available(iOS 26.0, *) { return String(describing: AlarmManager.shared.authorizationState) }
+        if #available(iOS 26.0, *) {
+            switch AlarmManager.shared.authorizationState {
+            case .authorized: return WakeLocale.text("Allowed")
+            case .denied: return WakeLocale.text("Denied")
+            case .notDetermined: return WakeLocale.text("Not requested")
+            @unknown default: return WakeLocale.text("Unknown")
+            }
+        }
         let settings = await center.notificationSettings()
-        return "\(settings.authorizationStatus) / sound: \(settings.soundSetting)"
+        let allowed = settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional
+        return WakeLocale.text(allowed ? "Allowed" : "Not allowed") + " · " + WakeLocale.text(settings.soundSetting == .enabled ? "Sound allowed" : "Sound disabled")
+    }
+    func scheduledCount() async throws -> Int {
+        if #available(iOS 26.0, *) { return try AlarmManager.shared.alarms.count }
+        return await center.pendingNotificationRequests().count
     }
     func cancel(_ id: UUID) throws {
         let ids = ledger[id.uuidString] ?? []
@@ -125,7 +137,7 @@ final class AlarmScheduler {
     private func notification(_ alarm: WakeAlarm, trigger: UNNotificationTrigger) async throws {
         let id = reserve(alarm)
         let content = UNMutableNotificationContent()
-        content.title = alarm.label; content.body = String(localized: "Open WakeForce to complete your challenge.")
+        content.title = alarm.label; content.body = WakeLocale.text("Open WakeForce to complete your challenge.")
         content.sound = UNNotificationSound(named: UNNotificationSoundName(alarm.sound + ".wav"))
         content.userInfo = ["alarmID": alarm.id.uuidString]
         try await center.add(UNNotificationRequest(identifier: id.uuidString, content: content, trigger: trigger))
@@ -154,9 +166,9 @@ enum SchedulerError: LocalizedError {
     case permission, invalid, capacity
     var errorDescription: String? {
         switch self {
-        case .permission: String(localized: "Alarm permission is required. Open Settings to allow alarms.")
-        case .invalid: String(localized: "Check the alarm settings and QR target.")
-        case .capacity: String(localized: "Too many scheduled notifications. Reduce repeats or backup alarms.")
+        case .permission: WakeLocale.text("Alarm permission is required. Open Settings to allow alarms.")
+        case .invalid: WakeLocale.text("Check the alarm settings and QR target.")
+        case .capacity: WakeLocale.text("Too many scheduled notifications. Reduce repeats or backup alarms.")
         }
     }
 }

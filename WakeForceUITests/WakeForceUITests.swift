@@ -2,7 +2,9 @@ import XCTest
 
 final class WakeForceUITests: XCTestCase {
     func launch(_ language: String = "en") -> XCUIApplication {
-        let app = XCUIApplication(); app.launchArguments = ["--uitesting", "-AppleLanguages", "(\(language))", "-AppleLocale", language]; app.launch(); return app
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitesting", "-onboarded", "YES", "-language", language, "-appearance", "dark", "-AppleLanguages", "(\(language))", "-AppleLocale", language]
+        app.launch(); return app
     }
     func testEditorAndCancellation() {
         let app = launch()
@@ -25,5 +27,17 @@ final class WakeForceUITests: XCTestCase {
         let app = launch("ar")
         XCTAssertTrue(app.buttons["addAlarm"].waitForExistence(timeout: 5))
         let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "Arabic dashboard"; shot.lifetime = .keepAlways; add(shot)
+    }
+    func testSaveEditAndDeleteDisabledAlarm() {
+        let app = launch(); app.buttons["addAlarm"].tap()
+        app.switches["Enabled"].tap()
+        app.buttons["saveAlarm"].tap()
+        XCTAssertTrue(app.buttons["editAlarm"].waitForExistence(timeout: 5))
+        app.buttons["editAlarm"].tap()
+        XCTAssertTrue(app.textFields["alarmLabel"].waitForExistence(timeout: 5))
+        app.buttons["Cancel"].tap()
+        app.buttons["Delete alarm"].tap()
+        app.buttons["Delete"].tap()
+        XCTAssertTrue(app.staticTexts["Make room for a better morning"].waitForExistence(timeout: 5))
     }
 }

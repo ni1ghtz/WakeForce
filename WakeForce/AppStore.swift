@@ -18,8 +18,8 @@ final class AppStore: ObservableObject {
     private var storageReadable = true
     init() {
         do { data = try DataFile.read() }
-        catch { storageReadable = false; self.error = String(localized: "Saved data could not be read. The original file has been preserved. Restore a backup before saving changes.") }
-        if ProcessInfo.processInfo.arguments.contains("--uitesting") { data = AppData(); UserDefaults.standard.set(true, forKey: "onboarded") }
+        catch { storageReadable = false; self.error = WakeLocale.text("Saved data could not be read. The original file has been preserved. Restore a backup before saving changes.") }
+        if ProcessInfo.processInfo.arguments.contains("--uitesting") { data = AppData() }
     }
     func persist() throws {
         guard storageReadable else { throw CocoaError(.fileReadCorruptFile) }
@@ -43,7 +43,9 @@ final class AppStore: ObservableObject {
             try await scheduler.schedule(alarm)
             let old = data
             data.alarms.removeAll { $0.id == alarm.id }; data.alarms.append(alarm)
+            if data.pendingConfirmation == alarm.id { data.pendingConfirmation = nil; data.confirmationDate = nil }
             do { try persist() } catch { data = old; throw error }
+            snoozedUntil.removeValue(forKey: alarm.id)
             return true
         } catch {
             if let previous { try? await scheduler.schedule(previous) } else { try? scheduler.cancel(alarm.id) }
@@ -55,7 +57,9 @@ final class AppStore: ObservableObject {
         do {
             try scheduler.cancel(alarm.id)
             let old = data; data.alarms.removeAll { $0.id == alarm.id }
+            if data.pendingConfirmation == alarm.id { data.pendingConfirmation = nil; data.confirmationDate = nil }
             do { try persist() } catch { data = old; try? await scheduler.schedule(alarm); throw error }
+            snoozedUntil.removeValue(forKey: alarm.id)
         } catch { self.error = error.localizedDescription }
     }
     func ring(id: UUID) {
@@ -65,7 +69,7 @@ final class AppStore: ObservableObject {
         ringing = alarm
         data.events.append(WakeEvent(alarmID: id, started: .now, outcome: "ringing"))
         if data.events.count > 2000 { data.events.removeFirst(data.events.count - 2000) }
-        report { try persist() }; audio.start(alarm)
+        report { try persist() }; if let message = audio.start(alarm) { error = message }
         UIApplication.shared.isIdleTimerDisabled = true
     }
     func tick() {
@@ -139,13 +143,13 @@ final class AppStore: ObservableObject {
 final class AlarmAudio {
     private var player: AVAudioPlayer?
     private var timer: Timer?
-    func start(_ alarm: WakeAlarm, preview: Bool = false) {
+    @discardableResult func start(_ alarm: WakeAlarm, preview: Bool = false) -> String? {
         stop()
         do {
             let session = AVAudioSession.sharedInstance()
             try session.setCategory(.playback, mode: .default, options: [.duckOthers])
             try session.setActive(true)
-            guard let url = Bundle.main.url(forResource: alarm.sound, withExtension: "wav") else { return }
+            guard let url = Bundle.main.url(forResource: alarm.sound, withExtension: "wav") else { throw CocoaError(.fileNoSuchFile) }
             player = try AVAudioPlayer(contentsOf: url)
             player?.numberOfLoops = preview ? 0 : -1
             player?.volume = preview ? 0.15 : (alarm.escalating ? 0.15 : 0.7)
@@ -159,7 +163,8 @@ final class AlarmAudio {
                     if alarm.vibration && elapsed % 2 == 0 { AudioServicesPlaySystemSound(kSystemSoundID_Vibrate) }
                 }
             }
-        } catch { stop() }
+            return nil
+        } catch { stop(); return error.localizedDescription }
     }
     func stop() { timer?.invalidate(); timer = nil; player?.stop(); player = nil; try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
 }

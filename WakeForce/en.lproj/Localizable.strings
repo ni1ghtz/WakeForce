@@ -1,4 +1,5 @@
 "%lld / 15" = "%lld / 15";
+"Action needed" = "Action needed";
 "Add alarm" = "Add alarm";
 "Alarm ID" = "Alarm ID";
 "Alarm backend" = "Alarm backend";
@@ -8,6 +9,7 @@
 "Allow alarms" = "Allow alarms";
 "Allow alarms, review the system limits, and test a real alarm on your device. iOS always retains its system stop controls." = "Allow alarms, review the system limits, and test a real alarm on your device. iOS always retains its system stop controls.";
 "Allow camera access in Settings to scan your QR code." = "Allow camera access in Settings to scan your QR code.";
+"Allowed" = "Allowed";
 "Answer" = "Answer";
 "Appearance" = "Appearance";
 "Authorization" = "Authorization";
@@ -33,9 +35,11 @@
 "Delete" = "Delete";
 "Delete alarm" = "Delete alarm";
 "Delete this alarm?" = "Delete this alarm?";
+"Denied" = "Denied";
 "Device media volume" = "Device media volume";
 "Diagnostics" = "Diagnostics";
 "Difficulty" = "Difficulty";
+"Dismiss message" = "Dismiss message";
 "Edit alarm" = "Edit alarm";
 "Emergency dismissal" = "Emergency dismissal";
 "Emergency dismissals" = "Emergency dismissals";
@@ -44,6 +48,7 @@
 "Escalate foreground sound" = "Escalate foreground sound";
 "Escalation and vibration apply while WakeForce is active. System alarm volume and haptics are controlled by iOS." = "Escalation and vibration apply while WakeForce is active. System alarm volume and haptics are controlled by iOS.";
 "Exact QR content" = "Exact QR content";
+"Finish wake-up" = "Finish wake-up";
 "Force-quitting or suspending WakeForce stops in-app audio, motion challenges and timers. Previously accepted system alarms and local notifications are system-managed; always test your exact iOS version and device. An app cannot prevent uninstalling, shutdown, permission revocation or system dismissal." = "Force-quitting or suspending WakeForce stops in-app audio, motion challenges and timers. Previously accepted system alarms and local notifications are system-managed; always test your exact iOS version and device. An app cannot prevent uninstalling, shutdown, permission revocation or system dismissal.";
 "Foreground vibration" = "Foreground vibration";
 "Gently move your phone" = "Gently move your phone";
@@ -65,6 +70,8 @@
 "Media volume is not the system alarm volume. WakeForce cannot read Focus, silent switch state, or all system alarm settings." = "Media volume is not the system alarm volume. WakeForce cannot read Focus, silent switch state, or all system alarm settings.";
 "Meet your morning force." = "Meet your morning force.";
 "Motion is unavailable. Use emergency dismissal." = "Motion is unavailable. Use emergency dismissal.";
+"Not allowed" = "Not allowed";
+"Not requested" = "Not requested";
 "OK" = "OK";
 "On older iOS, notifications are brief alerts, not continuous alarms. Focus, silent mode, notification permissions, sound settings and system limits can prevent audible delivery. No critical-alert entitlement is used." = "On older iOS, notifications are brief alerts, not continuous alarms. Focus, silent mode, notification permissions, sound settings and system limits can prevent audible delivery. No critical-alert entitlement is used.";
 "Once" = "Once";
@@ -97,6 +104,7 @@
 "Repeat" = "Repeat";
 "Repeats follow the device calendar and local time. Recheck alarms after travel, daylight-saving changes, restoring a backup or reinstalling. Backups are scheduled independently; they are not proof that you woke up. A wake-up check is scheduled only after in-app completion." = "Repeats follow the device calendar and local time. Recheck alarms after travel, daylight-saving changes, restoring a backup or reinstalling. Backups are scheduled independently; they are not proof that you woke up. A wake-up check is scheduled only after in-app completion.";
 "Request alarm permission" = "Request alarm permission";
+"Restricted" = "Restricted";
 "Review onboarding" = "Review onboarding";
 "STOP" = "STOP";
 "Safety net" = "Safety net";
@@ -105,6 +113,7 @@
 "Scan QR code" = "Scan QR code";
 "Scan target QR code" = "Scan target QR code";
 "Scan your saved QR code" = "Scan your saved QR code";
+"Scheduled system alarms" = "Scheduled system alarms";
 "Scheduling" = "Scheduling";
 "Settings" = "Settings";
 "Shake gently with a secure grip. If movement, vision, hearing or camera access is difficult, choose another challenge or use emergency dismissal." = "Shake gently with a secure grip. If movement, vision, hearing or camera access is difficult, choose another challenge or use emergency dismissal.";
@@ -115,6 +124,8 @@
 "Snoozes" = "Snoozes";
 "Sound" = "Sound";
 "Sound & haptics" = "Sound & haptics";
+"Sound allowed" = "Sound allowed";
+"Sound disabled" = "Sound disabled";
 "Start a sleep log on the Alarms tab. Complete a morning challenge to record its duration." = "Start a sleep log on the Alarms tab. Complete a morning challenge to record its duration.";
 "Start sleep log" = "Start sleep log";
 "Start wake challenge" = "Start wake challenge";
@@ -136,6 +147,7 @@
 "Too many scheduled notifications. Reduce repeats or backup alarms." = "Too many scheduled notifications. Reduce repeats or backup alarms.";
 "Try again" = "Try again";
 "Type STOP to confirm." = "Type STOP to confirm.";
+"Unknown" = "Unknown";
 "Until your next alarm" = "Until your next alarm";
 "Use this if you feel unwell, cannot safely complete a challenge, or need to stop immediately. This is recorded as an emergency dismissal." = "Use this if you feel unwell, cannot safely complete a challenge, or need to stop immediately. This is recorded as an emergency dismissal.";
 "Volume & movement" = "Volume & movement";

@@ -38,9 +38,7 @@ struct RootView: View {
         }
         .sheet(isPresented: Binding(get: { !onboarded }, set: { onboarded = !$0 })) { OnboardingView().interactiveDismissDisabled() }
         .fullScreenCover(item: $store.ringing) { alarm in RingingView(alarm: alarm).interactiveDismissDisabled() }
-        .alert("WakeForce", isPresented: Binding(get: { store.error != nil }, set: { if !$0 { store.error = nil } })) {
-            Button("OK") { store.error = nil }
-        } message: { Text(store.error ?? "") }
+        .safeAreaInset(edge: .top) { ErrorNotice() }
         .onReceive(timer) { _ in if phase == .active { store.tick() } }
         .onReceive(NotificationCenter.default.publisher(for: .init("WakeForce.openAlarm"))) { _ in store.openPendingAlarm() }
         .onChange(of: phase) { _, value in if value == .active { store.openPendingAlarm(); Task { await store.refreshPermission() } } }
@@ -80,14 +78,14 @@ struct Dashboard: View {
                                         Text(alarm.timeText).font(.system(.largeTitle, design: .rounded, weight: .semibold)).monospacedDigit()
                                         Text(alarm.label).font(.headline)
                                     }.foregroundStyle(.primary)
-                                }.accessibilityLabel(Text("Edit alarm") + Text(" ") + Text(alarm.timeText))
+                                }.accessibilityLabel(Text("Edit alarm") + Text(" ") + Text(alarm.timeText)).accessibilityIdentifier("editAlarm")
                                 Spacer()
                                 Toggle("Enabled", isOn: Binding(get: { alarm.enabled }, set: { enabled in var updated = alarm; updated.enabled = enabled; Task { _ = await store.save(updated) } })).labelsHidden().disabled(store.busy).accessibilityLabel(Text("Enabled") + Text(" ") + Text(alarm.label))
                             }
                             HStack {
                                 Label(LocalizedStringKey(alarm.challenge.rawValue), systemImage: alarm.challenge.symbol)
                                 Spacer()
-                                Text(alarm.weekdays.isEmpty ? String(localized: "Once") : alarm.weekdays.sorted().map { Calendar.current.shortWeekdaySymbols[$0 - 1] }.joined(separator: " "))
+                                Text(alarm.weekdays.isEmpty ? WakeLocale.text("Once") : alarm.weekdays.sorted().map { WakeLocale.calendar.shortWeekdaySymbols[$0 - 1] }.joined(separator: " "))
                                 Button(role: .destructive) { deleting = alarm } label: { Image(systemName: "trash").frame(width: 44, height: 44) }.accessibilityLabel("Delete alarm")
                             }.font(.caption).foregroundStyle(.secondary)
                         }.padding(20).background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24))
@@ -112,6 +110,19 @@ struct ForceButtonStyle: ButtonStyle {
     }
 }
 
+struct ErrorNotice: View {
+    @EnvironmentObject var store: AppStore
+    var body: some View {
+        if let message = store.error {
+            VStack(alignment: .leading, spacing: 8) {
+                Label("Action needed", systemImage: "exclamationmark.triangle.fill").font(.headline)
+                Text(message).font(.footnote)
+                Button("Dismiss message") { store.error = nil }.frame(minHeight: 44)
+            }.padding().frame(maxWidth: .infinity, alignment: .leading).background(.orange.opacity(0.18)).accessibilityElement(children: .contain)
+        }
+    }
+}
+
 struct AlarmEditor: View {
     @EnvironmentObject var store: AppStore
     @Environment(\.dismiss) private var dismiss
@@ -123,6 +134,7 @@ struct AlarmEditor: View {
     var body: some View {
         NavigationStack {
             Form {
+                if store.error != nil { Section { ErrorNotice() } }
                 Section {
                     DatePicker("Time", selection: time, displayedComponents: .hourAndMinute).datePickerStyle(.wheel).labelsHidden().frame(maxWidth: .infinity)
                     TextField("Label", text: $alarm.label).accessibilityIdentifier("alarmLabel")
@@ -130,7 +142,7 @@ struct AlarmEditor: View {
                 }
                 Section("Repeat") {
                     ForEach(1...7, id: \.self) { day in
-                        Toggle(Calendar.current.weekdaySymbols[day - 1], isOn: Binding(get: { alarm.weekdays.contains(day) }, set: { if $0 { alarm.weekdays.insert(day) } else { alarm.weekdays.remove(day) } }))
+                        Toggle(WakeLocale.calendar.weekdaySymbols[day - 1], isOn: Binding(get: { alarm.weekdays.contains(day) }, set: { if $0 { alarm.weekdays.insert(day) } else { alarm.weekdays.remove(day) } }))
                     }
                 }
                 Section("Wake challenge") {
@@ -166,7 +178,7 @@ struct AlarmEditor: View {
                     ToolbarItem(placement: .confirmationAction) { Button("Save") { saving = true; Task { if await store.save(alarm) { dismiss() }; saving = false } }.disabled(!alarm.valid || saving || store.busy).accessibilityIdentifier("saveAlarm") }
                 }
                 .sheet(isPresented: $scanner) { QRScanner { alarm.qrValue = $0; scanner = false } }
-                .alert("Hearing safety", isPresented: $previewWarning) { Button("Play 4-second preview") { store.audio.start(alarm, preview: true) }; Button("Cancel", role: .cancel) {} } message: { Text("Remove headphones and keep the phone away from your ears. Preview gain is reduced, but device volume still matters.") }
+                .alert("Hearing safety", isPresented: $previewWarning) { Button("Play 4-second preview") { if let message = store.audio.start(alarm, preview: true) { store.error = message } }; Button("Cancel", role: .cancel) {} } message: { Text("Remove headphones and keep the phone away from your ears. Preview gain is reduced, but device volume still matters.") }
                 .onDisappear { if store.ringing == nil { store.audio.stop() } }
         }
     }
