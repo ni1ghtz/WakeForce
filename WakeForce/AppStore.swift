@@ -65,7 +65,6 @@ final class AppStore: ObservableObject {
     func ring(id: UUID) {
         guard ringing == nil, let alarm = data.alarms.first(where: { $0.id == id }) else { return }
         handled[id] = .now
-        if data.pendingConfirmation == id { data.pendingConfirmation = nil; data.confirmationDate = nil }
         ringing = alarm
         data.events.append(WakeEvent(alarmID: id, started: .now, outcome: "ringing"))
         if data.events.count > 2000 { data.events.removeFirst(data.events.count - 2000) }
@@ -100,6 +99,7 @@ final class AppStore: ObservableObject {
             if !alarm.weekdays.isEmpty { try await scheduler.schedule(alarm) }
             try await scheduler.oneShot(alarm, date: date)
             snoozedUntil[alarm.id] = date
+            if data.pendingConfirmation == alarm.id { data.confirmationDate = date }
             finishEvent("snoozed"); closeRinging()
         } catch { self.error = error.localizedDescription }
     }
@@ -108,10 +108,12 @@ final class AppStore: ObservableObject {
         guard data.alarms.contains(where: { $0.id == alarm.id }) else { closeRinging(); return }
         busy = true; defer { busy = false }
         do {
+            let completingConfirmation = data.pendingConfirmation == alarm.id
             try scheduler.cancel(alarm.id)
             if !alarm.weekdays.isEmpty { try await scheduler.schedule(alarm) }
             if let index = data.alarms.firstIndex(where: { $0.id == alarm.id }), alarm.weekdays.isEmpty { data.alarms[index].enabled = false }
-            if alarm.confirmationMinutes > 0 && !emergency {
+            if completingConfirmation { data.pendingConfirmation = nil; data.confirmationDate = nil }
+            if alarm.confirmationMinutes > 0 && !emergency && !completingConfirmation {
                 let date = Date.now.addingTimeInterval(Double(alarm.confirmationMinutes * 60))
                 try await scheduler.oneShot(alarm, date: date)
                 data.pendingConfirmation = alarm.id; data.confirmationDate = date
