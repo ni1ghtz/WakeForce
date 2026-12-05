@@ -57,6 +57,7 @@ final class AlarmScheduler {
     }
     func cancel(_ id: UUID) throws {
         let ids = ledger[id.uuidString] ?? []
+        guard !ids.isEmpty else { return }
         if #available(iOS 26.0, *) {
             let existing = Set(try AlarmManager.shared.alarms.map(\.id))
             for value in ids { if let uuid = UUID(uuidString: value), existing.contains(uuid) { try AlarmManager.shared.cancel(id: uuid) } }
