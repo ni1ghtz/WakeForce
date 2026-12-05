@@ -1,0 +1,3 @@
+"NSAlarmKitUsageDescription" = "يجدول WakeForce منبهات الاستيقاظ والاحتياط والتأكيد التي تختارها.";
+"NSCameraUsageDescription" = "امسح رمز QR الذي تختاره لإكمال تحدي الاستيقاظ. لا تُحفظ الصور ولا تُرفع.";
+"NSMotionUsageDescription" = "قياس حركة الهاتف اللطيفة أثناء تحدي الحركة الذي تختاره.";

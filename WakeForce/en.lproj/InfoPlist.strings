@@ -1,0 +1,3 @@
+"NSAlarmKitUsageDescription" = "WakeForce schedules the wake-up alarms, backups and checks you choose.";
+"NSCameraUsageDescription" = "Scan a QR code you choose to complete your wake-up challenge. No images are saved or uploaded.";
+"NSMotionUsageDescription" = "Measure gentle phone movement during your chosen shake challenge.";

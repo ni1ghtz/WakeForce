@@ -1,0 +1,29 @@
+import XCTest
+
+final class WakeForceUITests: XCTestCase {
+    func launch(_ language: String = "en") -> XCUIApplication {
+        let app = XCUIApplication(); app.launchArguments = ["--uitesting", "-AppleLanguages", "(\(language))", "-AppleLocale", language]; app.launch(); return app
+    }
+    func testEditorAndCancellation() {
+        let app = launch()
+        app.buttons["addAlarm"].tap()
+        XCTAssertTrue(app.textFields["alarmLabel"].waitForExistence(timeout: 5))
+        app.textFields["alarmLabel"].tap(); app.textFields["alarmLabel"].typeText(" Morning")
+        app.buttons["Cancel"].tap()
+        XCTAssertTrue(app.buttons["addAlarm"].exists)
+    }
+    func testEmergencyCannotAccidentallyDismiss() {
+        let app = launch(); app.tabBars.buttons["Settings"].tap(); app.buttons["Permissions & diagnostics"].tap()
+        app.buttons["Test ringing screen"].tap()
+        app.buttons["Emergency dismissal"].tap()
+        XCTAssertFalse(app.buttons["Stop alarm"].isEnabled)
+        app.textFields["emergencyText"].tap(); app.textFields["emergencyText"].typeText("STOP")
+        XCTAssertTrue(app.buttons["Stop alarm"].isEnabled); app.buttons["Stop alarm"].tap()
+        XCTAssertTrue(app.navigationBars["Diagnostics"].waitForExistence(timeout: 5))
+    }
+    func testArabicLaunch() {
+        let app = launch("ar")
+        XCTAssertTrue(app.buttons["addAlarm"].waitForExistence(timeout: 5))
+        let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "Arabic dashboard"; shot.lifetime = .keepAlways; add(shot)
+    }
+}
