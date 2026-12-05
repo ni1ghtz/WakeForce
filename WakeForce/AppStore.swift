@@ -90,6 +90,8 @@ final class AppStore: ObservableObject {
     }
     func snooze() async {
         guard let alarm = ringing, !alarm.strict, !busy else { return }
+        // Diagnostics never creates OS requests or changes real wake history.
+        guard data.alarms.contains(where: { $0.id == alarm.id }) else { closeRinging(); return }
         busy = true; defer { busy = false }
         do {
             let date = Date.now.addingTimeInterval(Double(alarm.snoozeMinutes * 60))
@@ -103,6 +105,7 @@ final class AppStore: ObservableObject {
     }
     func complete(emergency: Bool = false) async {
         guard let alarm = ringing, !busy else { return }
+        guard data.alarms.contains(where: { $0.id == alarm.id }) else { closeRinging(); return }
         busy = true; defer { busy = false }
         do {
             try scheduler.cancel(alarm.id)
@@ -132,7 +135,9 @@ final class AppStore: ObservableObject {
         } catch { self.error = error.localizedDescription }
     }
     private func finishEvent(_ outcome: String) {
-        if let index = data.events.indices.last { data.events[index].ended = .now; data.events[index].outcome = outcome }
+        if let id = ringing?.id, let index = data.events.lastIndex(where: { $0.alarmID == id && $0.outcome == "ringing" }) {
+            data.events[index].ended = .now; data.events[index].outcome = outcome
+        }
         report { try persist() }
     }
     private func closeRinging() { audio.stop(); ringing = nil; UIApplication.shared.isIdleTimerDisabled = false }
